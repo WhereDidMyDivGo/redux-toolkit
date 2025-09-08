@@ -5,7 +5,7 @@ const todoSlice = createSlice({
   initialState: [],
   reducers: {
     addTodo: (state, action) => {
-      state.items({ id: crypto.randomUUID(), text: action.payload, completed: false });
+      state.push({ id: crypto.randomUUID(), text: action.payload, completed: false });
     },
     deleteTodo: (state, action) => {
       return state.filter((todo) => todo.id !== action.payload);
